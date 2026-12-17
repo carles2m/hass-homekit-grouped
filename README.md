@@ -45,9 +45,8 @@ Alpha. Use at your own risk. Tested with a specific setup; YMMV.
   down, Active=0 stops the timer). Linked services: a sustained
   MotionSensor that fires while any burner is on, a pulse
   MotionSensor for the timer-expiry beep, and a read-only
-  ContactSensor for the cooktop lock (closed=locked; the lock can't
-  be unlocked from third-party clients per Brillion's per-client
-  writability policy).
+  ContactSensor for the cooktop lock (closed=locked; read-only, since
+  remote unlock appears unsupported: SmartHQ's own app can only lock).
 
 - **Konnected GDO blaQ garage door opener** (`konnected_gdo` profile, via its
   own ESPHome firmware) — GarageDoorOpener as the primary service, with the
@@ -68,7 +67,9 @@ Alpha. Use at your own risk. Tested with a specific setup; YMMV.
   `device_class`, so HA's built-in bridge publishes it as a window shade, which
   costs you the garage tile and the CarPlay garage button.
 
-More profiles to come. PRs welcome (but don't expect fast merges).
+More profiles to come. PRs welcome (but don't expect fast merges). Before
+changing a profile, read [docs/development.md](docs/development.md): adding
+services to an accessory that is already paired can force a re-pair.
 
 ## How it works
 
